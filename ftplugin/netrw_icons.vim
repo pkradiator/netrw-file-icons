@@ -49,7 +49,8 @@ function s:NetrwAddIcons() abort
 
   while search(pattern, 'W', 0, 0, s:skip) > 0
     let pos = getpos('.')
-    let node = netrw#GX()
+    " let node = netrw#GX()
+    let node = expand('<cfile>')
     call setpos('.', pos)
 
     if node =~ '/$'
